@@ -1,4 +1,4 @@
-name: Multi-Platform Build (STM32 & Windows)
+name: Multi-Platform Build (STM32, Windows, Linux & macOS)
 
 on:
   push:
@@ -20,6 +20,8 @@ jobs:
             os: windows-latest
           - preset: "win-release"
             os: windows-latest
+          - preset: "macos-debug"
+            os: macos-latest
     runs-on: ${{ matrix.os }}
 
     steps:
@@ -38,6 +40,10 @@ jobs:
       with:
         release: '14.2.Rel1'
 
+    - name: Install Dependencies (macOS)
+      if: runner.os == 'macOS'
+      run: brew install ninja
+
     - name: Install Dependencies (Windows)
       if: runner.os == 'Windows'
       run: choco install ninja
@@ -49,7 +55,7 @@ jobs:
     - name: Configure CMake
       run: cmake --preset ${{ matrix.preset }}
 
-    - name: Build Firmware
+    - name: Build
       run: cmake --build --preset ${{ matrix.preset }}
 
     - name: Install and Organize SDK
