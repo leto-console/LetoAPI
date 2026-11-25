@@ -13,8 +13,6 @@
 #include <LetoAPI_V1/Web/WebConnection.h>
 #include <LetoAPI_V1/Web/WebDeviceInfo.h>
 
-#pragma pack(push, 4)
-
 /// Network interaction functions
 typedef struct WebAPI_V1
 {
@@ -68,8 +66,6 @@ typedef struct WebAPI_V1
 	bool (*const FindDeviceNear)(uint32_t id, struct WebDeviceInfo_V1* info);
 	
 } WebAPI_V1;
-
-#pragma pack(pop)
 
 #ifdef __cplusplus
 #include <type_traits>

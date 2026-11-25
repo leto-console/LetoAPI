@@ -10,7 +10,6 @@
 #include <stdint.h>
 
 // Align to 4-byte boundary
-#pragma pack(push, 4)
 
 /**
  * @brief RGB Color structure
@@ -23,8 +22,6 @@ typedef struct LetoColor_V1
     uint8_t A;          ///< Alpha component: (0=Transparent, 255=full opaque)
 
 } LetoColor_V1;
-
-#pragma pack(pop)
 
 #ifdef __cplusplus
 #include <type_traits>

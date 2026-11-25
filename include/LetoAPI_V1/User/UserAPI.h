@@ -13,7 +13,6 @@
 #include <stdbool.h>
 
 // Align to 4-byte boundary
-#pragma pack(push, 4)
 
 // User management functions
 typedef struct UserAPI_V1
@@ -25,8 +24,6 @@ typedef struct UserAPI_V1
     //NamedSpace* (*const GetUserSpace)();
     
 } UserAPI_V1;
-
-#pragma pack(pop)
 
 #ifdef __cplusplus
 #include <type_traits>

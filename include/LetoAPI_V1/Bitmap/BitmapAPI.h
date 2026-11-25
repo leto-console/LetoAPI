@@ -13,7 +13,6 @@
 #include <stdint.h>
 
 // Align to 4-byte boundary
-#pragma pack(push, 4)
 
 /// Bitmap management functions
 typedef struct BitmapAPI_V1
@@ -144,8 +143,6 @@ typedef struct BitmapAPI_V1
     LetoBitmap_V1* (*const MakeStickerBitmap)(LetoBitmap_V1* bitmap, const LetoAllocator_V1* allocator, int16_t radius);
 
 } BitmapAPI_V1;
-
-#pragma pack(pop)
 
 #ifdef __cplusplus
 #include <type_traits>

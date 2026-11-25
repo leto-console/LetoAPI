@@ -10,7 +10,6 @@
 #include <stdint.h>
 
 // Align to 4-byte boundary
-#pragma pack(push, 4)
 
 /**
  * @brief Text style parameters
@@ -24,8 +23,6 @@ typedef struct LetoTextStyle_V1
     uint8_t scale;                  ///< Font scale factor (0,1=normal, 2=2x, etc.)
 
 } LetoTextStyle_V1;
-
-#pragma pack(pop)
 
 #ifdef __cplusplus
 #include <type_traits>

@@ -14,7 +14,6 @@
 #include <LetoAPI_V1/Globals/LetoLanguage_V1.h>
 
 // Align to 4-byte boundary
-#pragma pack(push, 4)
 
 /// Global context functions
 typedef struct GlobalsAPI_V1
@@ -96,8 +95,6 @@ typedef struct GlobalsAPI_V1
     void (*const CrashIndigoScreen)(const char* message, const char* data);
 
 } GlobalsAPI_V1;
-
-#pragma pack(pop)
 
 #ifdef __cplusplus
 #include <type_traits>

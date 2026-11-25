@@ -11,7 +11,6 @@
 #include <stddef.h>
 
 // Align to 4-byte boundary
-#pragma pack(push, 4)
 
 /// Text processing functions
 typedef struct TextAPI_V1
@@ -26,8 +25,6 @@ typedef struct TextAPI_V1
     int (*const ScanText)(char* const buffer, const size_t buffer_size, const char* const format, ...);
     
 } TextAPI_V1;
-
-#pragma pack(pop)
 
 #ifdef __cplusplus
 #include <type_traits>

@@ -35,7 +35,6 @@ enum LetoFileSeek_V1_enum
 typedef uint8_t LetoFileSeek_V1;
 
 // Align to 4-byte boundary
-#pragma pack(push, 4)
 
 /// File management functions
 typedef struct FileAPI_V1
@@ -135,8 +134,6 @@ typedef struct FileAPI_V1
     // int8_t (*const Mkdir)(const char* path);
 
 } FileAPI_V1;
-
-#pragma pack(pop)
 
 #ifdef __cplusplus
 #include <type_traits>

@@ -24,8 +24,6 @@ typedef uint8_t WC_PORT;
 #define WC_PORT_CON_LOBBY	0x77U				///< Port for interaction within game lobbies
 #define WC_PORT_APP 		0x80U				///< Initial port for application interaction (0x80...0xC0 - 64 ports)
 
-#pragma pack(push, 4)
-
 /**
  * @brief Callback for data reception handling
  *
@@ -57,8 +55,6 @@ struct WebConnection_V1
 	/// Reserved for future function expansion
 	uint32_t _reserved_[5];
 };
-
-#pragma pack(pop)
 
 #ifdef __cplusplus
 #include <type_traits>

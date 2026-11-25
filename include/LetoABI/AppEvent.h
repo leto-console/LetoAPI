@@ -12,8 +12,6 @@
 
 #include <LetoABI/AppEventSources.h>
 
-#pragma pack(push, 4)
-
 /**
  * @brief Application event structure
  */
@@ -29,8 +27,6 @@ typedef struct AppEvent
 	uint32_t data;
 } 
 AppEvent;
-
-#pragma pack(pop)
 
 /**
  * @brief Function pointer type for comparing two events

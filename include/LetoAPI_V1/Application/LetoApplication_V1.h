@@ -18,8 +18,6 @@
 #include <LetoAPI_V1/Application/LetoAppStatus_V1.h>
 #include <LetoAPI_V1/Application/LetoResult_V1.h>
 
-#pragma pack(push, 4)
-
 /**
  * @brief Leto OS application interface
  */
@@ -64,8 +62,6 @@ typedef struct LetoApplication_V1
 	LetoResult_V1 (*Loop) ();
 	
 } LetoApplication_V1;
-
-#pragma pack(pop)
 
 #ifdef __cplusplus
 #include <type_traits>

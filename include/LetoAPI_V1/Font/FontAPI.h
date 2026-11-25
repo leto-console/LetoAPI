@@ -13,7 +13,6 @@
 #include <stdint.h>
 
 // Align to 4-byte boundary
-#pragma pack(push, 4)
 
 /// Font management functions
 typedef struct FontAPI_V1
@@ -50,8 +49,6 @@ typedef struct FontAPI_V1
     LetoFont_V1_Type (*const GetType)(const LetoFont_V1* font);
 
 } FontAPI_V1;
-
-#pragma pack(pop)
 
 #ifdef __cplusplus
 #include <type_traits>

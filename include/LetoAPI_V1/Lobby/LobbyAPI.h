@@ -13,8 +13,6 @@
 #include <LetoAPI_V1/Lobby/LobbyConnection.h>
 #include <LetoAPI_V1/Lobby/LobbyInfo.h>
 
-#pragma pack(push, 4)
-
 /// Game lobby management functions
 typedef struct LobbyAPI_V1
 {
@@ -92,8 +90,6 @@ typedef struct LobbyAPI_V1
     bool (*const GetReady)();
 
 } LobbyAPI_V1;
-
-#pragma pack(pop)
 
 #ifdef __cplusplus
 #include <type_traits>

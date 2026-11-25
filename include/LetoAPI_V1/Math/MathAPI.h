@@ -11,7 +11,6 @@
 #include <stdbool.h>
 
 // Align to 4-byte boundary
-#pragma pack(push, 4)
 
 /// Mathematical functions
 typedef struct MathAPI_V1
@@ -77,8 +76,6 @@ typedef struct MathAPI_V1
     bool (*const isinff)(float x);
     
 } MathAPI_V1;
-
-#pragma pack(pop)
 
 #ifdef __cplusplus
 #include <type_traits>

@@ -21,7 +21,6 @@
 #include <LetoAPI_V1/File/FileAPI.h>
 
 // Align to 4-byte boundary
-#pragma pack(push, 4)
 
 typedef struct LetoAPI_V1
 {
@@ -67,8 +66,6 @@ typedef struct LetoAPI_V1
 
 #endif /* LETO_API_V1_USE */
 } LetoAPI_V1;
-
-#pragma pack(pop)
 
 #ifdef __cplusplus
 #include <type_traits>

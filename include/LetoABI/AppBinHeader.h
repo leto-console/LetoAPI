@@ -18,8 +18,6 @@
 #define LETO_EXECUTABLE_INFO_VAR_NAME __leto_exec_info__
 #define LETO_EXECUTABLE_INFO_VAR_TEXT "__leto_exec_info__"
 
-#pragma pack(push, 4)
-
 /**
  * @brief Information about the executable binary file (application)
  */
@@ -40,8 +38,6 @@ typedef struct AppBinHeader
 	/// Application name in Russian
 	char ru_name[32] {};
 } AppBinHeader;
-
-#pragma pack(pop)
 
 #ifdef __cplusplus
 #include <type_traits>

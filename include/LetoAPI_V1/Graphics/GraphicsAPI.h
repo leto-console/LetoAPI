@@ -14,7 +14,6 @@
 #include <stdint.h>
 
 // Align to 4-byte boundary
-#pragma pack(push, 4)
 
 /// Graphics management functions
 typedef struct GraphicsAPI_V1
@@ -148,8 +147,6 @@ typedef struct GraphicsAPI_V1
     uint32_t (*const GetTextWidth)(const char* text, uint32_t length, const LetoFont_V1* font, LetoTextStyle_V1 style);
 
 } GraphicsAPI_V1;
-
-#pragma pack(pop)
 
 #ifdef __cplusplus
 #include <type_traits>
