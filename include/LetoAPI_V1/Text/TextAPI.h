@@ -10,7 +10,11 @@
 #include <stdint.h>
 #include <stddef.h>
 
-// Align to 4-byte boundary
+#include <LetoABI/LetoABI_Layout.h>
+
+// Только указатели на функции: при естественном выравнивании размер равен
+// числу полей, умноженному на размер указателя. Промежутков, которые мог бы
+// убрать `pack`, здесь нет, а размер зафиксирован ниже.
 
 /// Text processing functions
 typedef struct TextAPI_V1
@@ -25,6 +29,9 @@ typedef struct TextAPI_V1
     int (*const ScanText)(char* const buffer, const size_t buffer_size, const char* const format, ...);
     
 } TextAPI_V1;
+
+LETO_ABI_SIZE(TextAPI_V1, 12, 24);
+LETO_ABI_ALIGN(TextAPI_V1, 4, 8);
 
 #ifdef __cplusplus
 #include <type_traits>

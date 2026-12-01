@@ -9,6 +9,8 @@
 
 #include <stdint.h>
 
+#include <LetoABI/LetoABI_Layout.h>
+
 #pragma pack(push, 1)
 
 typedef uint8_t WD_FLAG;
@@ -47,6 +49,15 @@ struct WebDeviceInfo_V1
 };
 
 #pragma pack(pop)
+
+/*
+    `pack(1)` оставлен намеренно: структура не содержит указателей, упаковка не
+    влияет на выравнивание, но задаёт компактный размер 54 байта, на который
+    опирается массив из `MaxWebDevices` элементов. Размер зафиксирован, чтобы
+    смена компилятора не переставила поля молча.
+*/
+LETO_ABI_SIZE(struct WebDeviceInfo_V1, 54, 54);
+LETO_ABI_ALIGN(struct WebDeviceInfo_V1, 1, 1);
 
 #ifdef __cplusplus
 #include <type_traits>

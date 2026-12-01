@@ -10,7 +10,11 @@
 #include <stdint.h>
 #include <stdbool.h>
 
-// Align to 4-byte boundary
+#include <LetoABI/LetoABI_Layout.h>
+
+// Только указатели на функции: при естественном выравнивании размер равен
+// числу полей, умноженному на размер указателя. Промежутков, которые мог бы
+// убрать `pack`, здесь нет, а размер зафиксирован ниже.
 
 /// Mathematical functions
 typedef struct MathAPI_V1
@@ -76,6 +80,9 @@ typedef struct MathAPI_V1
     bool (*const isinff)(float x);
     
 } MathAPI_V1;
+
+LETO_ABI_SIZE(MathAPI_V1, 80, 160);
+LETO_ABI_ALIGN(MathAPI_V1, 4, 8);
 
 #ifdef __cplusplus
 #include <type_traits>

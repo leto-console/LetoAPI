@@ -9,6 +9,8 @@
 
 #include <stdint.h>
 
+#include <LetoABI/LetoABI_Layout.h>
+
 #pragma pack(push, 2)
 
 /**
@@ -33,6 +35,14 @@ struct LobbyInfo_V1
 };
 
 #pragma pack(pop)
+
+/*
+    `pack(2)` — часть формата: `LobbyInfo_V1` целиком уезжает в сетевой пакет
+    `LobbyInfoPacket`, где он лежит рядом с `uint8_t type` и должен занимать
+    ровно 14 байт, иначе не проходит `sizeof(LobbyInfoPacket) < 16`.
+*/
+LETO_ABI_SIZE(struct LobbyInfo_V1, 14, 14);
+LETO_ABI_ALIGN(struct LobbyInfo_V1, 2, 2);
 
 #ifdef __cplusplus
 #include <type_traits>

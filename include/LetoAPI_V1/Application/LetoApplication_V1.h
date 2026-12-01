@@ -14,6 +14,8 @@
 #include <LetoABI/AppBinHeader.h>
 #include <LetoABI/AppEvent.h>
 
+#include <LetoABI/LetoABI_Layout.h>
+
 #include <LetoAPI_V1/LetoAPI_V1.h>
 #include <LetoAPI_V1/Application/LetoAppStatus_V1.h>
 #include <LetoAPI_V1/Application/LetoResult_V1.h>
@@ -62,6 +64,20 @@ typedef struct LetoApplication_V1
 	LetoResult_V1 (*Loop) ();
 	
 } LetoApplication_V1;
+
+/*
+    Заголовок занимает 84 байта, поэтому первый указатель ложится на смещение,
+    кратное 8, только при естественном выравнивании. Под `pack(4)` он попадал на
+    84, и ld64 на arm64 отказывался линковать игру.
+*/
+LETO_ABI_SIZE(LetoApplication_V1, 108, 136);
+LETO_ABI_ALIGN(LetoApplication_V1, 4, 8);
+LETO_ABI_POINTER_AT(LetoApplication_V1, Init);
+LETO_ABI_POINTER_AT(LetoApplication_V1, Clean);
+LETO_ABI_POINTER_AT(LetoApplication_V1, GetStatus);
+LETO_ABI_POINTER_AT(LetoApplication_V1, ProcessEvent);
+LETO_ABI_POINTER_AT(LetoApplication_V1, Draw);
+LETO_ABI_POINTER_AT(LetoApplication_V1, Loop);
 
 #ifdef __cplusplus
 #include <type_traits>

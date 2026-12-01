@@ -9,6 +9,8 @@
 
 #include <stdint.h>
 
+#include <LetoABI/LetoABI_Layout.h>
+
 /// Standard binary executable type
 #define LETO_EXECUTABLE_TYPE_BIN "LETO_EXEC_BIN"
 
@@ -38,6 +40,14 @@ typedef struct AppBinHeader
 	/// Application name in Russian
 	char ru_name[32] {};
 } AppBinHeader;
+
+/*
+    Заголовок лежит первыми байтами бинарника, поэтому его размер — часть
+    формата файла, а не деталь компилятора. `pack` не нужен: поля идут без
+    промежутков и при естественном выравнивании (84 кратно 2).
+*/
+LETO_ABI_SIZE(AppBinHeader, 84, 84);
+LETO_ABI_ALIGN(AppBinHeader, 2, 2);
 
 #ifdef __cplusplus
 #include <type_traits>

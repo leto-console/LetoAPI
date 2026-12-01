@@ -9,7 +9,10 @@
 
 #include <stdint.h>
 
-// Align to 4-byte boundary
+#include <LetoABI/LetoABI_Layout.h>
+
+// Четыре однобайтовых поля: размер и выравнивание заданы составом,
+// упаковывать здесь нечего.
 
 /**
  * @brief RGB Color structure
@@ -22,6 +25,9 @@ typedef struct LetoColor_V1
     uint8_t A;          ///< Alpha component: (0=Transparent, 255=full opaque)
 
 } LetoColor_V1;
+
+LETO_ABI_SIZE(LetoColor_V1, 4, 4);
+LETO_ABI_ALIGN(LetoColor_V1, 1, 1);
 
 #ifdef __cplusplus
 #include <type_traits>

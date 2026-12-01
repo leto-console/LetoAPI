@@ -10,6 +10,8 @@
 #include <LetoAPI_V1/LetoAPI_V1_Def.h>
 #include <LetoAPI_V1/File/FileInfo.h>
 
+#include <LetoABI/LetoABI_Layout.h>
+
 #include <stdint.h>
 
 /// Opaque pointer to File handler
@@ -34,7 +36,9 @@ enum LetoFileSeek_V1_enum
 };
 typedef uint8_t LetoFileSeek_V1;
 
-// Align to 4-byte boundary
+// Только указатели на функции: при естественном выравнивании размер равен
+// числу полей, умноженному на размер указателя. Промежутков, которые мог бы
+// убрать `pack`, здесь нет, а размер зафиксирован ниже.
 
 /// File management functions
 typedef struct FileAPI_V1
@@ -134,6 +138,9 @@ typedef struct FileAPI_V1
     // int8_t (*const Mkdir)(const char* path);
 
 } FileAPI_V1;
+
+LETO_ABI_SIZE(FileAPI_V1, 36, 72);
+LETO_ABI_ALIGN(FileAPI_V1, 4, 8);
 
 #ifdef __cplusplus
 #include <type_traits>

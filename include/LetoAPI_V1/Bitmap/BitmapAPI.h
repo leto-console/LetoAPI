@@ -10,9 +10,13 @@
 #include <LetoAPI_V1/LetoAPI_V1_Def.h>
 #include <LetoAPI_V1/Globals/LetoAllocator_V1.h>
 
+#include <LetoABI/LetoABI_Layout.h>
+
 #include <stdint.h>
 
-// Align to 4-byte boundary
+// Только указатели на функции: при естественном выравнивании размер равен
+// числу полей, умноженному на размер указателя. Промежутков, которые мог бы
+// убрать `pack`, здесь нет, а размер зафиксирован ниже.
 
 /// Bitmap management functions
 typedef struct BitmapAPI_V1
@@ -143,6 +147,9 @@ typedef struct BitmapAPI_V1
     LetoBitmap_V1* (*const MakeStickerBitmap)(LetoBitmap_V1* bitmap, const LetoAllocator_V1* allocator, int16_t radius);
 
 } BitmapAPI_V1;
+
+LETO_ABI_SIZE(BitmapAPI_V1, 44, 88);
+LETO_ABI_ALIGN(BitmapAPI_V1, 4, 8);
 
 #ifdef __cplusplus
 #include <type_traits>

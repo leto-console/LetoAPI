@@ -10,9 +10,13 @@
 #include <LetoAPI_V1/LetoAPI_V1_Def.h>
 #include <LetoAPI_V1/Font/LetoFont_V1_Types.h>
 
+#include <LetoABI/LetoABI_Layout.h>
+
 #include <stdint.h>
 
-// Align to 4-byte boundary
+// Только указатели на функции: при естественном выравнивании размер равен
+// числу полей, умноженному на размер указателя. Промежутков, которые мог бы
+// убрать `pack`, здесь нет, а размер зафиксирован ниже.
 
 /// Font management functions
 typedef struct FontAPI_V1
@@ -49,6 +53,9 @@ typedef struct FontAPI_V1
     LetoFont_V1_Type (*const GetType)(const LetoFont_V1* font);
 
 } FontAPI_V1;
+
+LETO_ABI_SIZE(FontAPI_V1, 16, 32);
+LETO_ABI_ALIGN(FontAPI_V1, 4, 8);
 
 #ifdef __cplusplus
 #include <type_traits>

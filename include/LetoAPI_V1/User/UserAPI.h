@@ -9,10 +9,14 @@
 
 #include <LetoAPI_V1/LetoAPI_V1_Def.h>
 
+#include <LetoABI/LetoABI_Layout.h>
+
 #include <stdint.h>
 #include <stdbool.h>
 
-// Align to 4-byte boundary
+// Только указатели на функции: при естественном выравнивании размер равен
+// числу полей, умноженному на размер указателя. Промежутков, которые мог бы
+// убрать `pack`, здесь нет, а размер зафиксирован ниже.
 
 // User management functions
 typedef struct UserAPI_V1
@@ -24,6 +28,9 @@ typedef struct UserAPI_V1
     //NamedSpace* (*const GetUserSpace)();
     
 } UserAPI_V1;
+
+LETO_ABI_SIZE(UserAPI_V1, 4, 8);
+LETO_ABI_ALIGN(UserAPI_V1, 4, 8);
 
 #ifdef __cplusplus
 #include <type_traits>

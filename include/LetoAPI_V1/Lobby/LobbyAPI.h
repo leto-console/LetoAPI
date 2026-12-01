@@ -13,6 +13,8 @@
 #include <LetoAPI_V1/Lobby/LobbyConnection.h>
 #include <LetoAPI_V1/Lobby/LobbyInfo.h>
 
+#include <LetoABI/LetoABI_Layout.h>
+
 /// Game lobby management functions
 typedef struct LobbyAPI_V1
 {
@@ -90,6 +92,9 @@ typedef struct LobbyAPI_V1
     bool (*const GetReady)();
 
 } LobbyAPI_V1;
+
+LETO_ABI_SIZE(LobbyAPI_V1, 36, 72);
+LETO_ABI_ALIGN(LobbyAPI_V1, 4, 8);
 
 #ifdef __cplusplus
 #include <type_traits>

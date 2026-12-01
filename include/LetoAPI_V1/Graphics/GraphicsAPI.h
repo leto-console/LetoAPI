@@ -11,9 +11,13 @@
 #include <LetoAPI_V1/Graphics/LetoColor_V1.h>
 #include <LetoAPI_V1/Graphics/LetoTextStyle_V1.h>
 
+#include <LetoABI/LetoABI_Layout.h>
+
 #include <stdint.h>
 
-// Align to 4-byte boundary
+// Только указатели на функции: при естественном выравнивании размер равен
+// числу полей, умноженному на размер указателя. Промежутков, которые мог бы
+// убрать `pack`, здесь нет, а размер зафиксирован ниже.
 
 /// Graphics management functions
 typedef struct GraphicsAPI_V1
@@ -147,6 +151,9 @@ typedef struct GraphicsAPI_V1
     uint32_t (*const GetTextWidth)(const char* text, uint32_t length, const LetoFont_V1* font, LetoTextStyle_V1 style);
 
 } GraphicsAPI_V1;
+
+LETO_ABI_SIZE(GraphicsAPI_V1, 40, 80);
+LETO_ABI_ALIGN(GraphicsAPI_V1, 4, 8);
 
 #ifdef __cplusplus
 #include <type_traits>

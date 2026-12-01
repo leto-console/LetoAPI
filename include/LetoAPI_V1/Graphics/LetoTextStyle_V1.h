@@ -9,7 +9,10 @@
 
 #include <stdint.h>
 
-// Align to 4-byte boundary
+#include <LetoABI/LetoABI_Layout.h>
+
+// Четыре однобайтовых поля: размер и выравнивание заданы составом,
+// упаковывать здесь нечего.
 
 /**
  * @brief Text style parameters
@@ -23,6 +26,9 @@ typedef struct LetoTextStyle_V1
     uint8_t scale;                  ///< Font scale factor (0,1=normal, 2=2x, etc.)
 
 } LetoTextStyle_V1;
+
+LETO_ABI_SIZE(LetoTextStyle_V1, 4, 4);
+LETO_ABI_ALIGN(LetoTextStyle_V1, 1, 1);
 
 #ifdef __cplusplus
 #include <type_traits>

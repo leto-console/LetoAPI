@@ -9,7 +9,9 @@
 
 #include <stdint.h>
 
-// Align to 4-byte boundary
+#include <LetoABI/LetoABI_Layout.h>
+
+// Два указателя на функции; размер следует размеру указателя.
 
 typedef struct LetoAllocator_V1
 {
@@ -29,6 +31,11 @@ typedef struct LetoAllocator_V1
     void (*const Free)(const void* ptr);
     
 } LetoAllocator_V1;
+
+LETO_ABI_SIZE(LetoAllocator_V1, 8, 16);
+LETO_ABI_ALIGN(LetoAllocator_V1, 4, 8);
+LETO_ABI_POINTER_AT(LetoAllocator_V1, Alloc);
+LETO_ABI_POINTER_AT(LetoAllocator_V1, Free);
 
 #ifdef __cplusplus
 #include <type_traits>

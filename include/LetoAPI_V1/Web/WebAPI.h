@@ -13,6 +13,8 @@
 #include <LetoAPI_V1/Web/WebConnection.h>
 #include <LetoAPI_V1/Web/WebDeviceInfo.h>
 
+#include <LetoABI/LetoABI_Layout.h>
+
 /// Network interaction functions
 typedef struct WebAPI_V1
 {
@@ -66,6 +68,9 @@ typedef struct WebAPI_V1
 	bool (*const FindDeviceNear)(uint32_t id, struct WebDeviceInfo_V1* info);
 	
 } WebAPI_V1;
+
+LETO_ABI_SIZE(WebAPI_V1, 20, 40);
+LETO_ABI_ALIGN(WebAPI_V1, 4, 8);
 
 #ifdef __cplusplus
 #include <type_traits>
