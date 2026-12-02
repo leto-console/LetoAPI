@@ -13,8 +13,7 @@
 #include <LetoAPI_V1/Globals/LetoAllocator_V1.h>
 #include <LetoAPI_V1/Globals/LetoLanguage_V1.h>
 
-// Align to 4-byte boundary
-#pragma pack(push, 4)
+#include <LetoABI/LetoABI_Layout.h>
 
 /// Global context functions
 typedef struct GlobalsAPI_V1
@@ -97,7 +96,8 @@ typedef struct GlobalsAPI_V1
 
 } GlobalsAPI_V1;
 
-#pragma pack(pop)
+LETO_ABI_SIZE(GlobalsAPI_V1, 40, 80);
+LETO_ABI_ALIGN(GlobalsAPI_V1, 4, 8);
 
 #ifdef __cplusplus
 #include <type_traits>

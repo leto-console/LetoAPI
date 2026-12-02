@@ -9,8 +9,7 @@
 
 #include <stdint.h>
 
-// Align to 4-byte boundary
-#pragma pack(push, 4)
+#include <LetoABI/LetoABI_Layout.h>
 
 /**
  * @brief Text style parameters
@@ -25,7 +24,8 @@ typedef struct LetoTextStyle_V1
 
 } LetoTextStyle_V1;
 
-#pragma pack(pop)
+LETO_ABI_SIZE(LetoTextStyle_V1, 4, 4);
+LETO_ABI_ALIGN(LetoTextStyle_V1, 1, 1);
 
 #ifdef __cplusplus
 #include <type_traits>

@@ -10,10 +10,9 @@
 #include <LetoAPI_V1/LetoAPI_V1_Def.h>
 #include <LetoAPI_V1/Globals/LetoAllocator_V1.h>
 
-#include <stdint.h>
+#include <LetoABI/LetoABI_Layout.h>
 
-// Align to 4-byte boundary
-#pragma pack(push, 4)
+#include <stdint.h>
 
 /// Bitmap management functions
 typedef struct BitmapAPI_V1
@@ -145,7 +144,8 @@ typedef struct BitmapAPI_V1
 
 } BitmapAPI_V1;
 
-#pragma pack(pop)
+LETO_ABI_SIZE(BitmapAPI_V1, 44, 88);
+LETO_ABI_ALIGN(BitmapAPI_V1, 4, 8);
 
 #ifdef __cplusplus
 #include <type_traits>

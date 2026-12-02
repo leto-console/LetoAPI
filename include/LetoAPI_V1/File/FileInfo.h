@@ -9,7 +9,7 @@
 
 #include <stdint.h>
 
-#pragma pack(push, 2)
+#include <LetoABI/LetoABI_Layout.h>
 
 /**
  * @brief File information
@@ -23,10 +23,17 @@ typedef struct FileInfo_V1
     char path[260];      ///< Directory path (null-terminated, max 259 chars + '\0')
     char filename[64];   ///< Filename (null-terminated)
 #endif
-    uint32_t size;       ///< File size in bytes (0 indicates directory or empty file)};
-    
+    uint32_t size;       ///< File size in bytes (0 indicates directory or empty file)
 } FileInfo_V1;
-#pragma pack(pop)
+
+// Size depends on the platform: STM32 uses shorter paths.
+
+#ifdef __STM32__
+LETO_ABI_SIZE(FileInfo_V1, 68, 68);
+#else
+LETO_ABI_SIZE(FileInfo_V1, 328, 328);
+#endif
+LETO_ABI_ALIGN(FileInfo_V1, 4, 4);
 
 #ifdef __cplusplus
 #include <type_traits>

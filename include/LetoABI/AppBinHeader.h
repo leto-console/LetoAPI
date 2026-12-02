@@ -9,6 +9,8 @@
 
 #include <stdint.h>
 
+#include <LetoABI/LetoABI_Layout.h>
+
 /// Standard binary executable type
 #define LETO_EXECUTABLE_TYPE_BIN "LETO_EXEC_BIN"
 
@@ -17,8 +19,6 @@
 
 #define LETO_EXECUTABLE_INFO_VAR_NAME __leto_exec_info__
 #define LETO_EXECUTABLE_INFO_VAR_TEXT "__leto_exec_info__"
-
-#pragma pack(push, 4)
 
 /**
  * @brief Information about the executable binary file (application)
@@ -41,7 +41,10 @@ typedef struct AppBinHeader
 	char ru_name[32] {};
 } AppBinHeader;
 
-#pragma pack(pop)
+// The header starts the binary file, so its size is part of the file format.
+
+LETO_ABI_SIZE(AppBinHeader, 84, 84);
+LETO_ABI_ALIGN(AppBinHeader, 2, 2);
 
 #ifdef __cplusplus
 #include <type_traits>

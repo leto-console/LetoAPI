@@ -10,8 +10,7 @@
 #include <stdint.h>
 #include <stddef.h>
 
-// Align to 4-byte boundary
-#pragma pack(push, 4)
+#include <LetoABI/LetoABI_Layout.h>
 
 /// Text processing functions
 typedef struct TextAPI_V1
@@ -27,7 +26,8 @@ typedef struct TextAPI_V1
     
 } TextAPI_V1;
 
-#pragma pack(pop)
+LETO_ABI_SIZE(TextAPI_V1, 12, 24);
+LETO_ABI_ALIGN(TextAPI_V1, 4, 8);
 
 #ifdef __cplusplus
 #include <type_traits>

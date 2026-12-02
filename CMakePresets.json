@@ -51,6 +51,15 @@
             }
         },
         {
+            "name": "macos-base",
+            "inherits": "base",
+            "hidden": true,
+            "cacheVariables": {
+                "PRESET_DEFINE_MACRO": "__LINUX__",
+                "CMAKE_POSITION_INDEPENDENT_CODE": "ON"
+            }
+        },
+        {
             "name": "linux-base",
 			"inherits": "base",
 			"hidden": true,
@@ -105,6 +114,19 @@
                 "CMAKE_BUILD_TYPE": "Debug",
                 "PRESET_NAME": "linux-debug"
             }
+        },
+        {
+            "name": "macos-debug",
+            "displayName": "macos-debug",
+            "inherits": "macos-base",
+            "architecture": {
+                "value": "arm64",
+                "strategy": "external"
+            },
+            "cacheVariables": {
+                "CMAKE_BUILD_TYPE": "Debug",
+                "PRESET_NAME": "macos-debug"
+            }
         }
     ],
     "buildPresets": [
@@ -127,6 +149,10 @@
         {
             "name": "linux-debug",
             "configurePreset": "linux-debug"
+        },
+        {
+            "name": "macos-debug",
+            "configurePreset": "macos-debug"
         }
     ]
 }

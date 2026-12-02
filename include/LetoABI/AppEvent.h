@@ -11,8 +11,7 @@
 #include <stdbool.h>
 
 #include <LetoABI/AppEventSources.h>
-
-#pragma pack(push, 4)
+#include <LetoABI/LetoABI_Layout.h>
 
 /**
  * @brief Application event structure
@@ -30,7 +29,9 @@ typedef struct AppEvent
 } 
 AppEvent;
 
-#pragma pack(pop)
+/// Event payload is passed by value through the ABI; layout is fixed at 8 bytes
+LETO_ABI_SIZE(AppEvent, 8, 8);
+LETO_ABI_ALIGN(AppEvent, 4, 4);
 
 /**
  * @brief Function pointer type for comparing two events

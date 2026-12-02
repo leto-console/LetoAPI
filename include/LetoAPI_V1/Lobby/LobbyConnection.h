@@ -9,6 +9,8 @@
 
 #include <stdint.h>
 
+#include <LetoABI/LetoABI_Layout.h>
+
 #define LC_MEMBERS_COUNT 6
 
 typedef enum
@@ -18,8 +20,6 @@ typedef enum
 	LC_STATE_CONNECTED		= 0x02,	///< Connection established
 } 
 LC_State;
-
-#pragma pack(push, 2)
 
 /**
  * @brief Callback for data reception handling
@@ -57,7 +57,12 @@ struct LobbyConnection_V1
 	uint8_t state;
 };
 
-#pragma pack(pop)
+// The struct is never copied byte-wise (packets are filled field by field), so
+// the callback must be naturally aligned rather than packed.
+
+LETO_ABI_SIZE(struct LobbyConnection_V1, 44, 56);
+LETO_ABI_ALIGN(struct LobbyConnection_V1, 4, 8);
+LETO_ABI_POINTER_AT(struct LobbyConnection_V1, callback);
 
 #ifdef __cplusplus
 #include <type_traits>

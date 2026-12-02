@@ -9,8 +9,7 @@
 
 #include <stdint.h>
 
-// Align to 4-byte boundary
-#pragma pack(push, 4)
+#include <LetoABI/LetoABI_Layout.h>
 
 /**
  * @brief RGB Color structure
@@ -24,7 +23,8 @@ typedef struct LetoColor_V1
 
 } LetoColor_V1;
 
-#pragma pack(pop)
+LETO_ABI_SIZE(LetoColor_V1, 4, 4);
+LETO_ABI_ALIGN(LetoColor_V1, 1, 1);
 
 #ifdef __cplusplus
 #include <type_traits>

@@ -9,6 +9,8 @@
 
 #include <stdint.h>
 
+#include <LetoABI/LetoABI_Layout.h>
+
 #pragma pack(push, 2)
 
 /**
@@ -33,6 +35,12 @@ struct LobbyInfo_V1
 };
 
 #pragma pack(pop)
+
+// pack(2) is part of the wire format: LobbyInfo_V1 travels inside
+// LobbyInfoPacket and must stay 14 bytes.
+
+LETO_ABI_SIZE(struct LobbyInfo_V1, 14, 14);
+LETO_ABI_ALIGN(struct LobbyInfo_V1, 2, 2);
 
 #ifdef __cplusplus
 #include <type_traits>

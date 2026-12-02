@@ -11,10 +11,9 @@
 #include <LetoAPI_V1/Graphics/LetoColor_V1.h>
 #include <LetoAPI_V1/Graphics/LetoTextStyle_V1.h>
 
-#include <stdint.h>
+#include <LetoABI/LetoABI_Layout.h>
 
-// Align to 4-byte boundary
-#pragma pack(push, 4)
+#include <stdint.h>
 
 /// Graphics management functions
 typedef struct GraphicsAPI_V1
@@ -149,7 +148,8 @@ typedef struct GraphicsAPI_V1
 
 } GraphicsAPI_V1;
 
-#pragma pack(pop)
+LETO_ABI_SIZE(GraphicsAPI_V1, 40, 80);
+LETO_ABI_ALIGN(GraphicsAPI_V1, 4, 8);
 
 #ifdef __cplusplus
 #include <type_traits>

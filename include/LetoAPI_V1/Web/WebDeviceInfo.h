@@ -9,6 +9,8 @@
 
 #include <stdint.h>
 
+#include <LetoABI/LetoABI_Layout.h>
+
 #pragma pack(push, 1)
 
 typedef uint8_t WD_FLAG;
@@ -47,6 +49,11 @@ struct WebDeviceInfo_V1
 };
 
 #pragma pack(pop)
+
+// pack(1) is kept: it defines the compact 54-byte layout the device array relies on.
+
+LETO_ABI_SIZE(struct WebDeviceInfo_V1, 54, 54);
+LETO_ABI_ALIGN(struct WebDeviceInfo_V1, 1, 1);
 
 #ifdef __cplusplus
 #include <type_traits>

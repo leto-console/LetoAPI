@@ -10,8 +10,7 @@
 #include <stdint.h>
 #include <stdbool.h>
 
-// Align to 4-byte boundary
-#pragma pack(push, 4)
+#include <LetoABI/LetoABI_Layout.h>
 
 /// Mathematical functions
 typedef struct MathAPI_V1
@@ -78,7 +77,8 @@ typedef struct MathAPI_V1
     
 } MathAPI_V1;
 
-#pragma pack(pop)
+LETO_ABI_SIZE(MathAPI_V1, 80, 160);
+LETO_ABI_ALIGN(MathAPI_V1, 4, 8);
 
 #ifdef __cplusplus
 #include <type_traits>

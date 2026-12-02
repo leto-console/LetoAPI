@@ -20,8 +20,7 @@
 #include <LetoAPI_V1/Graphics/GraphicsAPI.h>
 #include <LetoAPI_V1/File/FileAPI.h>
 
-// Align to 4-byte boundary
-#pragma pack(push, 4)
+#include <LetoABI/LetoABI_Layout.h>
 
 typedef struct LetoAPI_V1
 {
@@ -68,7 +67,8 @@ typedef struct LetoAPI_V1
 #endif /* LETO_API_V1_USE */
 } LetoAPI_V1;
 
-#pragma pack(pop)
+LETO_ABI_SIZE(LetoAPI_V1, 44, 88);
+LETO_ABI_ALIGN(LetoAPI_V1, 4, 8);
 
 #ifdef __cplusplus
 #include <type_traits>

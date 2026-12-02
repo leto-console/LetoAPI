@@ -9,6 +9,8 @@
 
 #include <stdint.h>
 
+#include <LetoABI/LetoABI_Layout.h>
+
 typedef uint8_t WC_CHANNEL;
 typedef uint8_t WC_PORT;
 
@@ -23,8 +25,6 @@ typedef uint8_t WC_PORT;
 #define WC_PORT_INF_LOBBY	0x70U				///< Port for lobby discovery and information exchange
 #define WC_PORT_CON_LOBBY	0x77U				///< Port for interaction within game lobbies
 #define WC_PORT_APP 		0x80U				///< Initial port for application interaction (0x80...0xC0 - 64 ports)
-
-#pragma pack(push, 4)
 
 /**
  * @brief Callback for data reception handling
@@ -58,7 +58,9 @@ struct WebConnection_V1
 	uint32_t _reserved_[5];
 };
 
-#pragma pack(pop)
+LETO_ABI_SIZE(struct WebConnection_V1, 32, 40);
+LETO_ABI_ALIGN(struct WebConnection_V1, 4, 8);
+LETO_ABI_POINTER_AT(struct WebConnection_V1, callback);
 
 #ifdef __cplusplus
 #include <type_traits>

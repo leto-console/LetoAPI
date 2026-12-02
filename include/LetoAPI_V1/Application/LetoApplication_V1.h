@@ -14,11 +14,11 @@
 #include <LetoABI/AppBinHeader.h>
 #include <LetoABI/AppEvent.h>
 
+#include <LetoABI/LetoABI_Layout.h>
+
 #include <LetoAPI_V1/LetoAPI_V1.h>
 #include <LetoAPI_V1/Application/LetoAppStatus_V1.h>
 #include <LetoAPI_V1/Application/LetoResult_V1.h>
-
-#pragma pack(push, 4)
 
 /**
  * @brief Leto OS application interface
@@ -65,7 +65,17 @@ typedef struct LetoApplication_V1
 	
 } LetoApplication_V1;
 
-#pragma pack(pop)
+// AppBinHeader is 84 bytes, so the first function pointer is 8-byte aligned
+// only under natural alignment; ld64 on arm64 rejects the struct otherwise.
+
+LETO_ABI_SIZE(LetoApplication_V1, 108, 136);
+LETO_ABI_ALIGN(LetoApplication_V1, 4, 8);
+LETO_ABI_POINTER_AT(LetoApplication_V1, Init);
+LETO_ABI_POINTER_AT(LetoApplication_V1, Clean);
+LETO_ABI_POINTER_AT(LetoApplication_V1, GetStatus);
+LETO_ABI_POINTER_AT(LetoApplication_V1, ProcessEvent);
+LETO_ABI_POINTER_AT(LetoApplication_V1, Draw);
+LETO_ABI_POINTER_AT(LetoApplication_V1, Loop);
 
 #ifdef __cplusplus
 #include <type_traits>

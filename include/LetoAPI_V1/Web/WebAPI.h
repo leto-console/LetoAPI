@@ -13,7 +13,7 @@
 #include <LetoAPI_V1/Web/WebConnection.h>
 #include <LetoAPI_V1/Web/WebDeviceInfo.h>
 
-#pragma pack(push, 4)
+#include <LetoABI/LetoABI_Layout.h>
 
 /// Network interaction functions
 typedef struct WebAPI_V1
@@ -69,7 +69,8 @@ typedef struct WebAPI_V1
 	
 } WebAPI_V1;
 
-#pragma pack(pop)
+LETO_ABI_SIZE(WebAPI_V1, 20, 40);
+LETO_ABI_ALIGN(WebAPI_V1, 4, 8);
 
 #ifdef __cplusplus
 #include <type_traits>
