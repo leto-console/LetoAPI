@@ -26,11 +26,8 @@ typedef struct FileInfo_V1
     uint32_t size;       ///< File size in bytes (0 indicates directory or empty file)
 } FileInfo_V1;
 
-/*
-    Размер зависит от платформы: на STM32 пути короче. `pack(2)` не менял здесь
-    ничего — все поля и так выровнены по 4 — и убран; размеры зафиксированы,
-    чтобы смена компилятора не сделала это незаметно.
-*/
+// Size depends on the platform: STM32 uses shorter paths.
+
 #ifdef __STM32__
 LETO_ABI_SIZE(FileInfo_V1, 68, 68);
 #else

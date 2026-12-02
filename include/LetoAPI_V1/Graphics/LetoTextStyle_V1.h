@@ -11,9 +11,6 @@
 
 #include <LetoABI/LetoABI_Layout.h>
 
-// Четыре однобайтовых поля: размер и выравнивание заданы составом,
-// упаковывать здесь нечего.
-
 /**
  * @brief Text style parameters
  */

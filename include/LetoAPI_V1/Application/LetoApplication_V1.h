@@ -65,11 +65,9 @@ typedef struct LetoApplication_V1
 	
 } LetoApplication_V1;
 
-/*
-    Заголовок занимает 84 байта, поэтому первый указатель ложится на смещение,
-    кратное 8, только при естественном выравнивании. Под `pack(4)` он попадал на
-    84, и ld64 на arm64 отказывался линковать игру.
-*/
+// AppBinHeader is 84 bytes, so the first function pointer is 8-byte aligned
+// only under natural alignment; ld64 on arm64 rejects the struct otherwise.
+
 LETO_ABI_SIZE(LetoApplication_V1, 108, 136);
 LETO_ABI_ALIGN(LetoApplication_V1, 4, 8);
 LETO_ABI_POINTER_AT(LetoApplication_V1, Init);

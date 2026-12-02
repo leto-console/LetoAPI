@@ -50,12 +50,8 @@ struct WebDeviceInfo_V1
 
 #pragma pack(pop)
 
-/*
-    `pack(1)` оставлен намеренно: структура не содержит указателей, упаковка не
-    влияет на выравнивание, но задаёт компактный размер 54 байта, на который
-    опирается массив из `MaxWebDevices` элементов. Размер зафиксирован, чтобы
-    смена компилятора не переставила поля молча.
-*/
+// pack(1) is kept: it defines the compact 54-byte layout the device array relies on.
+
 LETO_ABI_SIZE(struct WebDeviceInfo_V1, 54, 54);
 LETO_ABI_ALIGN(struct WebDeviceInfo_V1, 1, 1);
 

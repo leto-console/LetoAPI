@@ -58,8 +58,6 @@ struct WebConnection_V1
 	uint32_t _reserved_[5];
 };
 
-// Колбэк — обычный указатель на функцию: на 64-битных платформах он обязан
-// стоять на смещении, кратном 8, иначе ld64 на arm64 не слинкует игру.
 LETO_ABI_SIZE(struct WebConnection_V1, 32, 40);
 LETO_ABI_ALIGN(struct WebConnection_V1, 4, 8);
 LETO_ABI_POINTER_AT(struct WebConnection_V1, callback);

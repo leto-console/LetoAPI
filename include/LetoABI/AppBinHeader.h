@@ -41,11 +41,8 @@ typedef struct AppBinHeader
 	char ru_name[32] {};
 } AppBinHeader;
 
-/*
-    Заголовок лежит первыми байтами бинарника, поэтому его размер — часть
-    формата файла, а не деталь компилятора. `pack` не нужен: поля идут без
-    промежутков и при естественном выравнивании (84 кратно 2).
-*/
+// The header starts the binary file, so its size is part of the file format.
+
 LETO_ABI_SIZE(AppBinHeader, 84, 84);
 LETO_ABI_ALIGN(AppBinHeader, 2, 2);
 

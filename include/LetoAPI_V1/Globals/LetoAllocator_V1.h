@@ -11,8 +11,6 @@
 
 #include <LetoABI/LetoABI_Layout.h>
 
-// Два указателя на функции; размер следует размеру указателя.
-
 typedef struct LetoAllocator_V1
 {
     /**

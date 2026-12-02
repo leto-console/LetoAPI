@@ -57,12 +57,9 @@ struct LobbyConnection_V1
 	uint8_t state;
 };
 
-/*
-    `pack(2)` здесь не нужен: структура никуда не копируется побайтно (пакеты
-    собираются по полям), а из-за упаковки указатель `callback` ложился на
-    смещение 34 — невыровненный адрес и на 32-битном ARM, и на 64-битных
-    платформах. Естественное выравнивание ставит его на 36 и 40.
-*/
+// The struct is never copied byte-wise (packets are filled field by field), so
+// the callback must be naturally aligned rather than packed.
+
 LETO_ABI_SIZE(struct LobbyConnection_V1, 44, 56);
 LETO_ABI_ALIGN(struct LobbyConnection_V1, 4, 8);
 LETO_ABI_POINTER_AT(struct LobbyConnection_V1, callback);

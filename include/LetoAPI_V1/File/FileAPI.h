@@ -36,10 +36,6 @@ enum LetoFileSeek_V1_enum
 };
 typedef uint8_t LetoFileSeek_V1;
 
-// Только указатели на функции: при естественном выравнивании размер равен
-// числу полей, умноженному на размер указателя. Промежутков, которые мог бы
-// убрать `pack`, здесь нет, а размер зафиксирован ниже.
-
 /// File management functions
 typedef struct FileAPI_V1
 {

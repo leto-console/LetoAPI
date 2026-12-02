@@ -36,11 +36,9 @@ struct LobbyInfo_V1
 
 #pragma pack(pop)
 
-/*
-    `pack(2)` — часть формата: `LobbyInfo_V1` целиком уезжает в сетевой пакет
-    `LobbyInfoPacket`, где он лежит рядом с `uint8_t type` и должен занимать
-    ровно 14 байт, иначе не проходит `sizeof(LobbyInfoPacket) < 16`.
-*/
+// pack(2) is part of the wire format: LobbyInfo_V1 travels inside
+// LobbyInfoPacket and must stay 14 bytes.
+
 LETO_ABI_SIZE(struct LobbyInfo_V1, 14, 14);
 LETO_ABI_ALIGN(struct LobbyInfo_V1, 2, 2);
 
