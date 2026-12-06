@@ -48,9 +48,14 @@ typedef struct FontAPI_V1
      */
     LetoFont_V1_Type (*const GetType)(const LetoFont_V1* font);
 
+    /**
+     * @brief Get default font
+     */
+    const LetoFont_V1* (*const GetDefaultFont)();
+
 } FontAPI_V1;
 
-LETO_ABI_SIZE(FontAPI_V1, 16, 32);
+LETO_ABI_SIZE(FontAPI_V1, 20, 40);
 LETO_ABI_ALIGN(FontAPI_V1, 4, 8);
 
 #ifdef __cplusplus
