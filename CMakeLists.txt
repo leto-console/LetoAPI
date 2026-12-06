@@ -1,4 +1,4 @@
-cmake_minimum_required(VERSION 3.10)
+cmake_minimum_required(VERSION 3.21)
 project("LetoAPI" C CXX)
 
 add_compile_definitions(${PRESET_DEFINE_MACRO})
