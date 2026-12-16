@@ -26,12 +26,20 @@ typedef struct AppEvent
 	
 	/// Event payload data
 	uint32_t data;
+
+	/// Optional pointer to event-class-specific payload.
+	///
+	/// Interpretation depends on event class (@ref source):
+	///   - AE_UserInterface: originating UI_Object; non-null for UI events.
+	///   - other classes: class-defined, may be NULL.
+	///
+	/// Ownership: NOT transferred. Valid only during event dispatch.
+	void* payload;
 } 
 AppEvent;
 
-/// Event payload is passed by value through the ABI; layout is fixed at 8 bytes
-LETO_ABI_SIZE(AppEvent, 8, 8);
-LETO_ABI_ALIGN(AppEvent, 4, 4);
+LETO_ABI_SIZE(AppEvent, 12, 16);
+LETO_ABI_ALIGN(AppEvent, 4, 8);
 
 /**
  * @brief Function pointer type for comparing two events
