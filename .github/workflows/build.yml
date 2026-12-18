@@ -23,7 +23,7 @@ jobs:
           - preset: "macos-debug"
             os: macos-latest
           - preset: "web-release"
-            os: ubuntu-latest
+            os: ubuntu-22.04
     runs-on: ${{ matrix.os }}
 
     steps:
